@@ -1,8 +1,63 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '@lib/supabase'
-import { format } from 'date-fns'
+import { format, startOfWeek, endOfWeek, isWithinInterval } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
+import { formatMassDay, parseISODateLocal } from '@lib/scheduleFormat'
+
+// ── Card de missas da semana (dinâmico) ─────────────────
+function MissasSemanaCard() {
+  const [masses, setMasses] = useState([])
+  useEffect(() => {
+    supabase.from('mass_schedules')
+      .select('id,day_label,time_label,location')
+      .eq('is_active', true)
+      .eq('type', 'missa')
+      .order('day_label')
+      .order('time_label')
+      .then(({ data }) => { if (data && data.length) setMasses(data) })
+  }, [])
+
+  // Só as missas cuja data cai na semana atual (segunda a domingo).
+  const now = new Date()
+  const start = startOfWeek(now, { weekStartsOn: 1 })
+  const end = endOfWeek(now, { weekStartsOn: 1 })
+  const items = masses.filter((m) => {
+    const d = parseISODateLocal(m.day_label)
+    return d && isWithinInterval(d, { start, end })
+  })
+
+  return (
+    <div style={{
+      background: 'rgba(26,62,73,.42)', backdropFilter: 'blur(4px)',
+      border: '1px solid rgba(255,255,255,.15)', borderRadius: 12, padding: '2rem'
+    }} role="complementary" aria-label="Resumo de horários">
+      <h3 style={{ fontFamily: 'var(--font-serif)', color: 'var(--gold)', fontSize: '1.15rem', fontWeight: 700, marginBottom: 16 }}>
+        <i className="ti ti-calendar" style={{ marginRight: 8 }} aria-hidden="true"></i>Missas desta semana
+      </h3>
+      {items.length === 0 ? (
+        <p style={{ fontSize: 13, color: 'rgba(255,255,255,.75)', padding: '9px 0' }}>
+          Nenhuma missa cadastrada para esta semana. Confira a agenda completa abaixo.
+        </p>
+      ) : items.map((s) => (
+        <div key={s.id ?? `${s.day_label}-${s.time_label}`} style={{ padding: '9px 0', borderBottom: '1px solid rgba(255,255,255,.1)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
+            <span style={{ fontSize: 13, color: '#fff', fontWeight: 700 }}>{formatMassDay(s.day_label)}</span>
+            <span style={{ fontSize: 13, color: '#fff', fontWeight: 700, textAlign: 'right' }}>{s.time_label}</span>
+          </div>
+          {s.location && (
+            <span style={{ display: 'block', fontSize: 12, color: 'var(--gold)', fontWeight: 700, marginTop: 3 }}>
+              <i className="ti ti-map-pin" style={{ marginRight: 4 }} aria-hidden="true"></i>{s.location}
+            </span>
+          )}
+        </div>
+      ))}
+      <Link to="/horarios" className="btn btn-outline" style={{ marginTop: 18, width: '100%', justifyContent: 'center', fontSize: 12, padding: '9px' }}>
+        Ver todos os horários
+      </Link>
+    </div>
+  )
+}
 
 // ── Hero ────────────────────────────────────────────────
 function Hero() {
@@ -18,7 +73,7 @@ function Hero() {
             <i className="ti ti-map-pin" aria-hidden="true"></i> Cachoeiro de Itapemirim — ES
           </p>
           <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(2rem,4.5vw,3.2rem)', color: '#fff', lineHeight: 1.1, marginBottom: 18 }}>
-            Bem-vindo à <em style={{ color: 'var(--gold)', fontStyle: 'italic' }}>Nossa Senhora das Graças</em>
+            Bem-vindo à Paróquia <em style={{ color: 'var(--gold)', fontStyle: 'italic' }}>Nossa Senhora das Graças</em>
           </h1>
           <p style={{ color: 'rgba(255,255,255,.78)', fontSize: 17, marginBottom: 32, lineHeight: 1.7, maxWidth: 440 }}>
             Uma comunidade de fé, amor e serviço. Venha participar das celebrações, pastorais e da vida da nossa paróquia.
@@ -34,29 +89,7 @@ function Hero() {
         </div>
 
         {/* Mass card */}
-        <div style={{
-          background: 'rgba(255,255,255,.09)', backdropFilter: 'blur(4px)',
-          border: '1px solid rgba(255,255,255,.15)', borderRadius: 12, padding: '2rem'
-        }} role="complementary" aria-label="Resumo de horários">
-          <h3 style={{ fontFamily: 'var(--font-serif)', color: 'var(--gold)', fontSize: '1.15rem', marginBottom: 16 }}>
-            <i className="ti ti-calendar" style={{ marginRight: 8 }} aria-hidden="true"></i>Missas desta semana
-          </h3>
-          {[
-            ['Seg · Ter · Qui', '7h'],
-            ['Quarta-feira',    '7h · 19h30'],
-            ['Sexta-feira',     '7h · 19h30'],
-            ['Sábado',          '18h'],
-            ['Domingo',         '7h · 9h · 11h · 19h'],
-          ].map(([day, time]) => (
-            <div key={day} style={{ display: 'flex', justifyContent: 'space-between', padding: '9px 0', borderBottom: '1px solid rgba(255,255,255,.1)' }}>
-              <span style={{ fontSize: 13, color: 'rgba(255,255,255,.7)', fontWeight: 700 }}>{day}</span>
-              <span style={{ fontSize: 13, color: '#fff' }}>{time}</span>
-            </div>
-          ))}
-          <Link to="/horarios" className="btn btn-outline" style={{ marginTop: 18, width: '100%', justifyContent: 'center', fontSize: 12, padding: '9px' }}>
-            Ver todos os horários
-          </Link>
-        </div>
+        <MissasSemanaCard />
       </div>
 
       <style>{`@media(max-width:860px){section[aria-label="Bem-vindo à paróquia"] > div{grid-template-columns:1fr!important}section[aria-label="Bem-vindo à paróquia"] > div > div:last-child{display:none}}`}</style>

@@ -17,7 +17,8 @@ import { useCrudOperations } from '@lib/hooks/useCrudOperations'
  */
 export default function CrudPage({
   table, title, columns, FormComponent,
-  orderBy = 'created_at', reorderField = null, searchField = null, canReorder = false
+  orderBy = 'created_at', reorderField = null, searchField = null, canReorder = false,
+  headerExtra = null
 }) {
   const [items,   setItems]   = useState([])
   const [loading, setLoading] = useState(true)
@@ -179,9 +180,12 @@ export default function CrudPage({
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: 12 }}>
         <h1 style={{ fontFamily: 'var(--font-serif)', color: 'var(--teal-xdark)', fontSize: '1.75rem' }}>{title}</h1>
-        <button className="btn btn-teal btn-sm" onClick={() => setEditing('new')}>
-          <i className="ti ti-plus"></i> Novo
-        </button>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          {headerExtra && headerExtra({ refresh: fetchItems })}
+          <button className="btn btn-teal btn-sm" onClick={() => setEditing('new')}>
+            <i className="ti ti-plus"></i> Novo
+          </button>
+        </div>
       </div>
 
       {/* Search */}
