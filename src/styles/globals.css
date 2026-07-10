@@ -3,6 +3,36 @@
    Paleta oficial: manual de marca
    ======================================== */
 
+/* ── Fonte serifada da marca: STIXGeneral (hospedada localmente) ── */
+@font-face {
+  font-family: 'STIXGeneral';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/STIXGeneral-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'STIXGeneral';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/STIXGeneral-Bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'STIXGeneral';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/STIXGeneral-Italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'STIXGeneral';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/STIXGeneral-BoldItalic.woff2') format('woff2');
+}
+
 :root {
   /* Cores primárias da marca */
   --teal:        #3d7f91;
@@ -28,7 +58,7 @@
   --text-light:  #7a9aaa;
 
   /* Typography */
-  --font-serif: 'STIX Two Text', Georgia, serif;
+  --font-serif: 'STIXGeneral', 'STIX Two Text', Georgia, serif;
   --font-sans:  'Lato', sans-serif;
 
   /* Spacing */
