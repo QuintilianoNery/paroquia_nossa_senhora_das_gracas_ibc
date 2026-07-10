@@ -57,7 +57,7 @@ export default function Paroquia() {
     supabase.from('parish_profile').select('*').single()
       .then(({ data }) => data && setProfile(data))
 
-    supabase.from('clergy').select('*').order('manual_order')
+    supabase.from('clergy').select('*').order('list_order')
       .then(({ data }) => {
         if (!data) return
         // pároco e diácono atual primeiro em suas seções
@@ -65,7 +65,7 @@ export default function Paroquia() {
           const ro = ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role)
           if (ro !== 0) return ro
           if (a.is_current !== b.is_current) return a.is_current ? -1 : 1
-          return (a.manual_order ?? 0) - (b.manual_order ?? 0)
+          return (a.list_order ?? 0) - (b.list_order ?? 0)
         })
         setClergy(sorted)
       })
@@ -79,14 +79,6 @@ Ao longo de mais de seis décadas, a paróquia expandiu sua atuação por divers
 
   const address  = profile?.address  || 'Rua Domingos Alcino Dadalto, 114 — Jardim Itapemirim, Cachoeiro de Itapemirim/ES · CEP: 29315-314'
   const mapsUrl  = profile?.google_maps_url || 'https://maps.google.com'
-
-  const placeholderClergy = [
-    { id:1, name:'Pe. José Carlos Mendonça',  role:'parochus',  is_current:true,  bio:'Ordenado em 2001, exerce o ministério paroquial em Cachoeiro desde 2018.' },
-    { id:2, name:'Pe. André Lima Santos',     role:'vicar',     is_current:true,  bio:'Vigário paroquial desde 2022, responsável pela catequese e juventude.' },
-    { id:3, name:'Dc. Marcos Antônio Ferreira',role:'deacon',   is_current:true,  bio:'Diácono permanente ordenado em 2015, atuando nas visitas hospitalares.' },
-    { id:4, name:'Dc. Roberto Figueiredo',    role:'deacon_formation', is_current:false, bio:'Em processo de formação diaconal, auxiliando nas celebrações dominicais.' },
-  ]
-  const clergyList = clergy.length ? clergy : placeholderClergy
 
   return (
     <>
@@ -148,9 +140,15 @@ Ao longo de mais de seis décadas, a paróquia expandiu sua atuação por divers
           <span className="section-label">Clero Paroquial</span>
           <h2 className="section-title">Padres e Diáconos</h2>
           <div className="divider"></div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: 20 }}>
-            {clergyList.map((c, i) => <CleroCard key={c.id} c={c} idx={i} />)}
-          </div>
+          {clergy.length ? (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: 20 }}>
+              {clergy.map((c, i) => <CleroCard key={c.id} c={c} idx={i} />)}
+            </div>
+          ) : (
+            <p style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: 15 }}>
+              Nenhum membro do clero cadastrado no momento.
+            </p>
+          )}
         </div>
       </section>
     </>
