@@ -130,7 +130,7 @@ export default function ImportCsvModal({ onImported }) {
   if (!open) {
     return (
       <button className="btn btn-sm" onClick={() => setOpen(true)}
-        style={{ background: 'var(--gold)', color: 'var(--teal-xdark)' }}>
+        style={{ background: 'var(--gold)', color: '#fff' }}>
         <i className="ti ti-file-spreadsheet"></i> Importar Calendário (Excel/CSV)
       </button>
     )
@@ -152,6 +152,13 @@ export default function ImportCsvModal({ onImported }) {
             Só são importadas as linhas com <strong>data, hora, local e tipo</strong> preenchidos.<br />
             Salve o arquivo em UTF-8.
           </p>
+
+          {/* Baixar modelo */}
+          <a href="/modelo-calendario-paroquial.csv" download="modelo-calendario-paroquial.csv"
+            className="btn btn-sm"
+            style={{ background: 'var(--cream)', color: 'var(--teal-dark)', border: '1px solid var(--border)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 14 }}>
+            <i className="ti ti-download"></i> Baixar modelo
+          </a>
 
           {/* Seletor de arquivo */}
           <input ref={inputRef} type="file" accept=".csv,text/csv" onChange={handleFile}
