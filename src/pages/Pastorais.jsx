@@ -43,7 +43,7 @@ export default function Pastorais() {
             Cada pastoral e movimento tem um carisma específico. Encontre o que mais combina com você e participe!
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(260px,100%),1fr))', gap: 20 }}>
             {list.map((p, i) => (
               <div key={p.id} className="card" style={{ padding: '1.75rem', transition: 'box-shadow .2s, transform .2s', border: '1px solid var(--border)' }}
                 onMouseEnter={e => { e.currentTarget.style.boxShadow = 'var(--shadow-md)'; e.currentTarget.style.transform = 'translateY(-2px)' }}

@@ -74,7 +74,7 @@ export default function Horarios() {
             </div>
           )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+          <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
             {massMatriz.length > 0 && (
               <SchedBlock
                 title="Missas — Igreja Matriz"

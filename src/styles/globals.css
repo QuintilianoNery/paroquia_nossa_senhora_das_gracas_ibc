@@ -282,3 +282,17 @@ img { max-width: 100%; display: block; }
   .container { padding: 0 1.25rem; }
   .section    { padding: 3.5rem 1.25rem; }
 }
+
+/* ─── Mobile: prevenção de rolagem horizontal ─── */
+/* O <main> não é ancestral do header (sticky), então recortar aqui
+   elimina qualquer estouro horizontal sem afetar a fixação do menu. */
+#main-content { overflow-x: clip; }
+
+/* URLs e palavras longas quebram em vez de esticar o layout. */
+body { overflow-wrap: break-word; }
+
+/* Utilitário: empilha grids de 2+ colunas em coluna única no mobile.
+   O !important sobrescreve o grid-template-columns definido inline. */
+@media (max-width: 768px) {
+  .stack-mobile { grid-template-columns: 1fr !important; gap: 2rem !important; }
+}

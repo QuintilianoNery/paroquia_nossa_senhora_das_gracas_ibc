@@ -29,7 +29,7 @@ export default function Contato() {
 
       <section style={{ background: '#fff', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.3fr', gap: 56 }}>
+          <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: '1fr 1.3fr', gap: 56 }}>
 
             {/* Info */}
             <div>

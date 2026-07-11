@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '@lib/supabase'
 import { format, startOfWeek, endOfWeek, isWithinInterval } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
@@ -192,20 +192,26 @@ function normalizeNewsLinks(newsItem) {
 }
 
 function NoticiaCard({ n, featured }) {
+  const navigate = useNavigate()
   const date = n.published_at ? format(new Date(n.published_at), "d 'de' MMMM 'de' yyyy", { locale: ptBR }) : ''
   const firstLink = normalizeNewsLinks(n)[0]
   if (featured) return (
-    <Link to="/noticias" style={{ textDecoration: 'none', display: 'block', gridColumn: '1 / -1' }}>
-      <article style={{
+    <article
+      onClick={() => navigate('/noticias')}
+      role="button" tabIndex={0}
+      aria-label={`Ler notícia: ${n.title}`}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate('/noticias') } }}
+      style={{
+        gridColumn: '1 / -1',
         background: '#fff', borderRadius: 10, overflow: 'hidden',
         display: 'grid', gridTemplateColumns: '220px 1fr', border: '1px solid var(--border)',
         cursor: 'pointer', transition: 'box-shadow .2s',
         minHeight: 220,
         height: 220,
       }}
-        onMouseEnter={e => e.currentTarget.style.boxShadow = 'var(--shadow-lg)'}
-        onMouseLeave={e => e.currentTarget.style.boxShadow = ''}
-      >
+      onMouseEnter={e => e.currentTarget.style.boxShadow = 'var(--shadow-lg)'}
+      onMouseLeave={e => e.currentTarget.style.boxShadow = ''}
+    >
         <div style={{ background: 'linear-gradient(135deg, var(--teal-xdark), var(--teal))', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 220, height: '100%', position: 'relative', overflow: 'hidden' }}>
           {n.image_url ? (
             <img src={n.image_url} alt={n.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
@@ -237,8 +243,7 @@ function NoticiaCard({ n, featured }) {
           </p>
         </div>
         <style>{`@media(max-width:700px){article{grid-template-columns:120px 1fr!important;min-height:120px!important;height:120px!important}article > div:first-child{width:120px!important}}`}</style>
-      </article>
-    </Link>
+    </article>
   )
   return (
     <Link to="/noticias" style={{ textDecoration: 'none' }}>

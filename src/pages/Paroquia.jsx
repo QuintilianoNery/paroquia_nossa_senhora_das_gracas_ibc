@@ -93,7 +93,7 @@ Ao longo de mais de seis décadas, a paróquia expandiu sua atuação por divers
           <span className="section-label">Nossa história</span>
           <h2 className="section-title">História da Paróquia</h2>
           <div className="divider"></div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, alignItems: 'start' }}>
+          <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, alignItems: 'start' }}>
             <div>
               {historyText.split('\n\n').map((p, i) => (
                 <p key={i} style={{ color: 'var(--text-muted)', marginBottom: 16, lineHeight: 1.85, fontSize: 16 }}>{p}</p>

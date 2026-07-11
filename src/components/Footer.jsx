@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer style={{ background: 'var(--teal-xdark)', color: 'rgba(255,255,255,.7)', padding: '2rem 2rem 1.5rem' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <div style={{
+        <div className="stack-mobile" style={{
           display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 40,
           paddingBottom: '3rem', borderBottom: '1px solid rgba(255,255,255,.1)',
           marginBottom: '1.5rem'
@@ -23,12 +23,12 @@ export default function Footer() {
             </p>
             <div style={{ display: 'flex', gap: 9 }} aria-label="Redes sociais">
               {[
-                { icon: 'ti-brand-facebook', label: 'Facebook' },
-                { icon: 'ti-brand-instagram', label: 'Instagram' },
-                { icon: 'ti-brand-youtube', label: 'YouTube' },
-                { icon: 'ti-brand-whatsapp', label: 'WhatsApp' }
-              ].map(({ icon, label }) => (
-                <a key={label} href="#" aria-label={label} style={{
+                { icon: 'ti-brand-facebook', label: 'Facebook', href: 'https://www.facebook.com/p.senhoradasgracas' },
+                { icon: 'ti-brand-instagram', label: 'Instagram', href: 'https://www.instagram.com/p.nsragracas/' },
+                { icon: 'ti-brand-youtube', label: 'YouTube', href: 'https://www.youtube.com/@paroquianossasenhoradasgra341' },
+                { icon: 'ti-brand-whatsapp', label: 'WhatsApp', href: 'https://wa.me/552835177296' }
+              ].map(({ icon, label, href }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} style={{
                   width: 36, height: 36, background: 'rgba(255,255,255,.1)', borderRadius: '50%',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   color: '#fff', fontSize: 16, transition: 'background .2s'

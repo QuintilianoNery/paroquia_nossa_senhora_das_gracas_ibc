@@ -99,7 +99,7 @@ export default function ComunidadeDetalhe() {
           <h2 className="section-title">Sobre a comunidade</h2>
           <div className="divider"></div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 28, alignItems: 'start' }}>
+          <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 28, alignItems: 'start' }}>
             <div>
               {item.image_url ? (
                 <div style={{ borderRadius: 14, overflow: 'hidden', border: '1px solid var(--border)', marginBottom: 22 }}>

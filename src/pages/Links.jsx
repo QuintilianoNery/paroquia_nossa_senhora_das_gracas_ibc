@@ -70,7 +70,7 @@ export default function Links() {
           <span className="section-label">Liturgia e espiritualidade</span>
           <h2 className="section-title">Links da Liturgia</h2>
           <div className="divider"></div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(280px,1fr))', gap: 14, marginBottom: '4rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(280px,100%),1fr))', gap: 14, marginBottom: '4rem' }}>
             {liturgyLinks.map((l, i) => <LinkCard key={l.id} link={l} idx={i} />)}
           </div>
 
@@ -78,7 +78,7 @@ export default function Links() {
           <span className="section-label">Formação e sites católicos</span>
           <h2 className="section-title">Links Úteis</h2>
           <div className="divider"></div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(280px,1fr))', gap: 14 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(280px,100%),1fr))', gap: 14 }}>
             {otherLinks.map((l, i) => <LinkCard key={l.id} link={l} idx={i} />)}
           </div>
         </div>

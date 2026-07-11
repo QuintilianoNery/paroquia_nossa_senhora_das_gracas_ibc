@@ -39,7 +39,7 @@ export default function Comunidades() {
             A paróquia é formada por comunidades espalhadas pelo município, cada uma com sua história, devoção e vida própria de fé.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(340px,1fr))', gap: 22 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(340px,100%),1fr))', gap: 22 }}>
             {list.map((c, i) => (
               <Link key={c.id} to={`/comunidades/${c.slug || ''}`} style={{ textDecoration: 'none', color: 'inherit' }}>
               <article className="card" style={{ overflow: 'hidden', transition: 'box-shadow .2s, transform .2s' }}
