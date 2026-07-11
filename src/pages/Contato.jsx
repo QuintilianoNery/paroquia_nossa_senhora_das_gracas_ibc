@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { mapsLink } from '@lib/maps'
 import MapEmbed from '@components/MapEmbed'
+import SectionHeading from '@components/SectionHeading'
 
 export default function Contato() {
   const [sent,    setSent]    = useState(false)
@@ -35,9 +36,7 @@ export default function Contato() {
 
             {/* Info */}
             <div>
-              <span className="section-label">Fale conosco</span>
-              <h2 className="section-title">Informações de Contato</h2>
-              <div className="divider"></div>
+              <SectionHeading label="Fale conosco" title="Informações de Contato" />
 
               {INFO.map(({ icon, label, value }) => (
                 <div key={label} style={{ display: 'flex', alignItems: 'flex-start', gap: 14, marginBottom: 22 }}>
@@ -70,9 +69,7 @@ export default function Contato() {
 
             {/* Form */}
             <div>
-              <span className="section-label">Mensagem</span>
-              <h2 className="section-title" style={{ fontSize: '1.7rem' }}>Envie uma mensagem</h2>
-              <div className="divider"></div>
+              <SectionHeading label="Mensagem" title="Envie uma mensagem" titleStyle={{ fontSize: '1.7rem' }} />
 
               {sent ? (
                 <div className="alert alert-success" style={{ fontSize: 16, padding: '1.5rem' }}>

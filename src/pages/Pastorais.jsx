@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '@lib/supabase'
+import SectionHeading from '@components/SectionHeading'
 
 const PLACEHOLDER = [
   { id:1, title:'Pastoral da Criança',    description:'Acompanhamento nutricional e espiritual de crianças em situação de vulnerabilidade social. Reuniões mensais.',        icon:'ti-heart',         color:'rgba(61,127,145,.1)',  iconColor:'var(--teal)' },
@@ -36,9 +37,7 @@ export default function Pastorais() {
 
       <section style={{ background: '#fff', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <span className="section-label">Serviço e evangelização</span>
-          <h2 className="section-title">Conheça nossos grupos</h2>
-          <div className="divider"></div>
+          <SectionHeading label="Serviço e evangelização" title="Conheça nossos grupos" />
           <p className="section-sub">
             Cada pastoral e movimento tem um carisma específico. Encontre o que mais combina com você e participe!
           </p>

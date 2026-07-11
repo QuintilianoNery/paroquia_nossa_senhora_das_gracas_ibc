@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useSupabaseQuery } from '@lib/hooks/useSupabaseQuery'
 import { toast } from '@lib/toast'
 import { mapsLink } from '@lib/maps'
+import SectionHeading from '@components/SectionHeading'
 
 const COLORS = ['#3d7f91','#2a5f6e','#c19241','#96711e','#4a6170','#1a3e49']
 
@@ -33,9 +34,7 @@ export default function Comunidades() {
 
       <section style={{ background: '#fff', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <span className="section-label">Comunidades vinculadas</span>
-          <h2 className="section-title">Conheça cada comunidade</h2>
-          <div className="divider"></div>
+          <SectionHeading label="Comunidades vinculadas" title="Conheça cada comunidade" />
           <p className="section-sub">
             A paróquia é formada por comunidades espalhadas pelo município, cada uma com sua história, devoção e vida própria de fé.
           </p>

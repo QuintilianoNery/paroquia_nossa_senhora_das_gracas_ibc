@@ -3,6 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom'
 import { supabase } from '@lib/supabase'
 import { mapsLink } from '@lib/maps'
 import MapEmbed from '@components/MapEmbed'
+import SectionHeading from '@components/SectionHeading'
 
 const PLACEHOLDER = {
   'sao-jose': {
@@ -97,9 +98,7 @@ export default function ComunidadeDetalhe() {
 
       <section style={{ background: '#fff', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <span className="section-label">História</span>
-          <h2 className="section-title">Sobre a comunidade</h2>
-          <div className="divider"></div>
+          <SectionHeading label="História" title="Sobre a comunidade" />
 
           <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 28, alignItems: 'start' }}>
             <div>

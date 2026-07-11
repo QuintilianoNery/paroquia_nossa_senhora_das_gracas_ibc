@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '@lib/supabase'
+import SectionHeading from '@components/SectionHeading'
 
 const PLACEHOLDER_LITURGY = [
   { id:1, title:'Liturgia Diária',  url:'https://liturgia.cancaonova.com', description:'Leituras, salmo e evangelho do dia — Canção Nova',    icon:'ti-book-2' },
@@ -67,17 +68,13 @@ export default function Links() {
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
 
           {/* Liturgia */}
-          <span className="section-label">Liturgia e espiritualidade</span>
-          <h2 className="section-title">Links da Liturgia</h2>
-          <div className="divider"></div>
+          <SectionHeading label="Liturgia e espiritualidade" title="Links da Liturgia" />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(280px,100%),1fr))', gap: 14, marginBottom: '4rem' }}>
             {liturgyLinks.map((l, i) => <LinkCard key={l.id} link={l} idx={i} />)}
           </div>
 
           {/* Links úteis */}
-          <span className="section-label">Formação e sites católicos</span>
-          <h2 className="section-title">Links Úteis</h2>
-          <div className="divider"></div>
+          <SectionHeading label="Formação e sites católicos" title="Links Úteis" />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(280px,100%),1fr))', gap: 14 }}>
             {otherLinks.map((l, i) => <LinkCard key={l.id} link={l} idx={i} />)}
           </div>

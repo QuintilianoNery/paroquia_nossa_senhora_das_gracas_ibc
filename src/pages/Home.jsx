@@ -1,9 +1,10 @@
 import { useEffect, useState, useRef, Children } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '@lib/supabase'
-import { format, startOfWeek, endOfWeek, isWithinInterval } from 'date-fns'
-import { ptBR } from 'date-fns/locale'
+import { startOfWeek, endOfWeek, isWithinInterval } from 'date-fns'
 import { formatMassDay, parseISODateLocal } from '@lib/scheduleFormat'
+import { NewsFeaturedCard, NewsSmallCard } from '@components/NewsCard'
+import SectionHeading from '@components/SectionHeading'
 
 // ── Card de missas da semana (dinâmico) ─────────────────
 function MissasSemanaCard() {
@@ -206,9 +207,7 @@ function Destaques() {
   return (
     <section style={{ background: 'var(--cream-dark)', padding: '5rem 2rem' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <span className="section-label">Nossa paróquia</span>
-        <h2 className="section-title">Faça parte da comunidade</h2>
-        <div className="divider"></div>
+        <SectionHeading label="Nossa paróquia" title="Faça parte da comunidade" />
         <Carousel label="Faça parte da comunidade">
           {cards.map(({ to, icon, title, desc }) => (
             <Link key={title} to={to} style={{ textDecoration: 'none' }}>
@@ -234,107 +233,8 @@ function Destaques() {
 }
 
 // ── Notícias ─────────────────────────────────────────────
-function normalizeNewsLinks(newsItem) {
-  const raw = newsItem?.news_links ?? newsItem?.links
-  let parsed = raw
-
-  if (typeof parsed === 'string') {
-    try {
-      parsed = JSON.parse(parsed)
-    } catch {
-      parsed = []
-    }
-  }
-
-  if (!Array.isArray(parsed)) return []
-  return parsed
-    .map((entry) => ({
-      description: String(entry?.description ?? entry?.descricao ?? entry?.name ?? entry?.title ?? '').trim(),
-      url: String(entry?.url ?? entry?.link ?? '').trim(),
-    }))
-    .filter((entry) => entry.url)
-}
-
-function NoticiaCard({ n, featured }) {
-  const navigate = useNavigate()
-  const date = n.published_at ? format(new Date(n.published_at), "d 'de' MMMM 'de' yyyy", { locale: ptBR }) : ''
-  const firstLink = normalizeNewsLinks(n)[0]
-  if (featured) return (
-    <article
-      onClick={() => navigate('/noticias')}
-      role="button" tabIndex={0}
-      aria-label={`Ler notícia: ${n.title}`}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate('/noticias') } }}
-      style={{
-        gridColumn: '1 / -1',
-        background: '#fff', borderRadius: 10, overflow: 'hidden',
-        display: 'grid', gridTemplateColumns: '220px 1fr', border: '1px solid var(--border)',
-        cursor: 'pointer', transition: 'box-shadow .2s',
-        minHeight: 220,
-        height: 220,
-      }}
-      onMouseEnter={e => e.currentTarget.style.boxShadow = 'var(--shadow-lg)'}
-      onMouseLeave={e => e.currentTarget.style.boxShadow = ''}
-    >
-        <div style={{ background: 'linear-gradient(135deg, var(--teal-xdark), var(--teal))', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 220, height: '100%', position: 'relative', overflow: 'hidden' }}>
-          {n.image_url ? (
-            <img src={n.image_url} alt={n.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-          ) : (
-            <i className="ti ti-building-church" style={{ fontSize: 80, color: 'rgba(255,255,255,.1)' }} aria-hidden="true"></i>
-          )}
-          <span style={{ position: 'absolute', top: 16, left: 16, background: 'var(--gold)', color: 'var(--teal-xdark)', fontSize: 10, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', padding: '5px 12px', borderRadius: 3 }}>Em Destaque</span>
-        </div>
-        <div style={{ padding: '1rem 1.1rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', overflow: 'hidden' }}>
-          <span style={{ display: 'inline-flex', alignSelf: 'flex-start', fontSize: 11, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--teal)', background: 'var(--teal-xlight)', padding: '3px 10px', borderRadius: 3, marginBottom: 10 }}>NOVO</span>
-          <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.3rem', color: 'var(--teal-xdark)', lineHeight: 1.25, marginBottom: 8, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{n.title}</h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: 14, marginBottom: 10, lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{n.summary}</p>
-          {firstLink && (
-            <p style={{ marginBottom: 8, fontSize: 13, display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-              <strong style={{ color: 'var(--teal-xdark)' }}>Clique aqui:</strong>{' '}
-              <a
-                href={firstLink.url}
-                target="_blank"
-                rel="noreferrer"
-                style={{ color: 'var(--teal)', fontWeight: 700, textDecoration: 'underline' }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                {firstLink.description || firstLink.url}
-              </a>
-            </p>
-          )}
-          <p style={{ fontSize: 12, color: 'var(--text-light)', display: 'flex', alignItems: 'center', gap: 6, marginTop: 'auto' }}>
-            <i className="ti ti-calendar" aria-hidden="true"></i>{date}
-          </p>
-        </div>
-        <style>{`@media(max-width:700px){article{grid-template-columns:120px 1fr!important;min-height:120px!important;height:120px!important}article > div:first-child{width:120px!important}}`}</style>
-    </article>
-  )
-  return (
-    <Link to="/noticias" style={{ textDecoration: 'none' }}>
-      <article style={{ background: '#fff', borderRadius: 8, border: '1px solid var(--border)', overflow: 'hidden', cursor: 'pointer', transition: 'box-shadow .2s, transform .2s', display: 'flex' }}
-        onMouseEnter={e => { e.currentTarget.style.boxShadow = 'var(--shadow-md)'; e.currentTarget.style.transform = 'translateY(-2px)' }}
-        onMouseLeave={e => { e.currentTarget.style.boxShadow = ''; e.currentTarget.style.transform = '' }}
-      >
-        <div style={{ width: 110, aspectRatio: '1 / 1', flexShrink: 0, background: 'linear-gradient(135deg,var(--cream-dark),var(--border))', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-          {n.image_url ? (
-            <img src={n.image_url} alt={n.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-          ) : (
-            <i className="ti ti-news" style={{ fontSize: 48, color: 'var(--teal)', opacity: .25 }} aria-hidden="true"></i>
-          )}
-        </div>
-        <div style={{ padding: '1rem .95rem', minWidth: 0 }}>
-          <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.05rem', color: 'var(--teal-xdark)', lineHeight: 1.3, marginBottom: 8, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{n.title}</h4>
-          <p style={{ fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.5, marginBottom: 10, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{n.summary}</p>
-          <p style={{ fontSize: 12, color: 'var(--text-light)', display: 'flex', alignItems: 'center', gap: 5 }}>
-            <i className="ti ti-calendar" aria-hidden="true"></i>{date}
-          </p>
-        </div>
-      </article>
-    </Link>
-  )
-}
-
 function NewsSection() {
+  const navigate = useNavigate()
   const [news, setNews] = useState([])
   useEffect(() => {
     supabase.from('news').select('*').eq('is_published', true).order('published_at', { ascending: false }).limit(5)
@@ -357,17 +257,15 @@ function NewsSection() {
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 32, flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <span className="section-label">Acontecimentos</span>
-            <h2 className="section-title">Notícias da Paróquia</h2>
-            <div className="divider"></div>
+            <SectionHeading label="Acontecimentos" title="Notícias da Paróquia" />
           </div>
           <Link to="/noticias" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 700, color: 'var(--teal)', textDecoration: 'none', textTransform: 'uppercase', letterSpacing: '.06em' }}>
             Ver todas <i className="ti ti-arrow-right" aria-hidden="true"></i>
           </Link>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
-          <NoticiaCard n={items[0]} featured />
-          {items.slice(1, 3).map(n => <NoticiaCard key={n.id} n={n} />)}
+          <NewsFeaturedCard n={items[0]} onOpen={() => navigate('/noticias')} badge="Em Destaque" />
+          {items.slice(1, 3).map(n => <NewsSmallCard key={n.id} n={n} onOpen={() => navigate('/noticias')} />)}
         </div>
       </div>
       <style>{`@media(max-width:640px){section > div > div:last-child{grid-template-columns:1fr!important}}`}</style>
@@ -400,9 +298,7 @@ function ComunidadesSection() {
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 32, flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <span className="section-label">Comunidades</span>
-            <h2 className="section-title">Conheça nossas comunidades</h2>
-            <div className="divider"></div>
+            <SectionHeading label="Comunidades" title="Conheça nossas comunidades" />
           </div>
           <Link to="/comunidades" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 700, color: 'var(--teal)', textDecoration: 'none', textTransform: 'uppercase', letterSpacing: '.06em' }}>
             Ver todas <i className="ti ti-arrow-right" aria-hidden="true"></i>

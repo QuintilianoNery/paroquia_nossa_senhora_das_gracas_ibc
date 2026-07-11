@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '@lib/supabase'
 import { mapsLink } from '@lib/maps'
 import MapEmbed from '@components/MapEmbed'
+import SectionHeading from '@components/SectionHeading'
 
 const ROLE_LABELS = {
   parochus:         'Pároco',
@@ -93,9 +94,7 @@ Ao longo de mais de seis décadas, a paróquia expandiu sua atuação por divers
       {/* História */}
       <section style={{ background: '#fff', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <span className="section-label">Nossa história</span>
-          <h2 className="section-title">História da Paróquia</h2>
-          <div className="divider"></div>
+          <SectionHeading label="Nossa história" title="História da Paróquia" />
           <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, alignItems: 'start' }}>
             <div>
               {historyText.split('\n\n').map((p, i) => (
@@ -147,9 +146,7 @@ Ao longo de mais de seis décadas, a paróquia expandiu sua atuação por divers
       {/* Clero */}
       <section style={{ background: 'var(--cream-dark)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <span className="section-label">Clero Paroquial</span>
-          <h2 className="section-title">Padres e Diáconos</h2>
-          <div className="divider"></div>
+          <SectionHeading label="Clero Paroquial" title="Padres e Diáconos" />
           {clergy.length ? (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: 20 }}>
               {clergy.map((c, i) => <CleroCard key={c.id} c={c} idx={i} />)}
