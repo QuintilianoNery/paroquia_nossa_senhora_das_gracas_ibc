@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef, Children } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '@lib/supabase'
 import { format, startOfWeek, endOfWeek, isWithinInterval } from 'date-fns'
@@ -55,6 +55,70 @@ function MissasSemanaCard() {
       <Link to="/horarios" className="btn btn-outline" style={{ marginTop: 18, width: '100%', justifyContent: 'center', fontSize: 12, padding: '9px' }}>
         Ver todos os horários
       </Link>
+    </div>
+  )
+}
+
+// ── Carrossel auto-rotativo (cards deslizam sozinhos) ────
+function Carousel({ children, label, interval = 3500 }) {
+  const items = Children.toArray(children)
+  const n = items.length
+  const [visible, setVisible] = useState(4)
+  const [index, setIndex]     = useState(0)
+  const [anim, setAnim]       = useState(true)
+  const pausedRef  = useRef(false)
+
+  // Nº de cards visíveis conforme a largura da tela.
+  useEffect(() => {
+    const calc = () => {
+      const w = window.innerWidth
+      setVisible(w <= 480 ? 1 : w <= 700 ? 2 : w <= 980 ? 3 : 4)
+    }
+    calc()
+    window.addEventListener('resize', calc)
+    return () => window.removeEventListener('resize', calc)
+  }, [])
+
+  // Ao mudar a quantidade visível, reinicia sem animação.
+  useEffect(() => { setAnim(false); setIndex(0) }, [visible])
+  useEffect(() => {
+    if (!anim) { const r = requestAnimationFrame(() => setAnim(true)); return () => cancelAnimationFrame(r) }
+  }, [anim])
+
+  // Avanço automático (pausa ao passar o mouse).
+  useEffect(() => {
+    if (n <= visible) return
+    const id = setInterval(() => { if (!pausedRef.current) setIndex(i => i + 1) }, interval)
+    return () => clearInterval(id)
+  }, [n, visible, interval])
+
+  const slidePct = 100 / visible
+  const canLoop  = n > visible
+  // Clona os primeiros cards no fim para o loop ser contínuo.
+  const display  = canLoop ? [...items, ...items.slice(0, visible)] : items
+
+  // Ao chegar na região clonada, volta ao início sem transição (sem "salto").
+  // Só reage à transição do próprio track (não às de hover dos cards).
+  const onEnd = (e) => {
+    if (e.target !== e.currentTarget || e.propertyName !== 'transform') return
+    if (index >= n) { setAnim(false); setIndex(0) }
+  }
+
+  if (!n) return null
+  return (
+    <div className="auto-carousel" role="group" aria-label={label}
+      onMouseEnter={() => { pausedRef.current = true }}
+      onMouseLeave={() => { pausedRef.current = false }}
+    >
+      <div className="auto-carousel-track" onTransitionEnd={onEnd}
+        style={{ transform: `translateX(-${index * slidePct}%)`, transition: anim ? 'transform .7s ease' : 'none' }}
+      >
+        {display.map((child, i) => (
+          <div className="auto-carousel-slide" key={i} style={{ flexBasis: `${slidePct}%` }}>
+            {child}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
@@ -132,7 +196,7 @@ function QuickLinks() {
 // ── Destaques ────────────────────────────────────────────
 function Destaques() {
   const cards = [
-    { to: '/contato',  icon: 'ti-ring',           title: 'Casamentos',          desc: 'Informe-se sobre os documentos e a preparação para o sacramento do matrimônio.' },
+    { to: '/contato',  icon: 'ti-hearts',         title: 'Casamentos',          desc: 'Informe-se sobre os documentos e a preparação para o sacramento do matrimônio.' },
     { to: '/pastorais',icon: 'ti-heart-handshake', title: 'Seja Dizimista',      desc: 'Contribua para o crescimento da nossa paróquia e das obras de caridade.' },
     { to: '/pastorais',icon: 'ti-users',           title: 'Pastorais',           desc: 'Conheça os grupos de serviço e movimentos que atuam em nossa paróquia.' },
     { to: '/links',    icon: 'ti-book-2',          title: 'Formação e Links',    desc: 'Liturgia diária, homilias, sites católicos e materiais de formação espiritual.' },
@@ -145,7 +209,7 @@ function Destaques() {
         <span className="section-label">Nossa paróquia</span>
         <h2 className="section-title">Faça parte da comunidade</h2>
         <div className="divider"></div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 16 }}>
+        <Carousel label="Faça parte da comunidade">
           {cards.map(({ to, icon, title, desc }) => (
             <Link key={title} to={to} style={{ textDecoration: 'none' }}>
               <div style={{
@@ -163,7 +227,7 @@ function Destaques() {
               </div>
             </Link>
           ))}
-        </div>
+        </Carousel>
       </div>
     </section>
   )
@@ -344,7 +408,7 @@ function ComunidadesSection() {
             Ver todas <i className="ti ti-arrow-right" aria-hidden="true"></i>
           </Link>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(215px,1fr))', gap: 18 }}>
+        <Carousel label="Conheça nossas comunidades">
           {items.map((c, i) => (
             <Link key={c.id} to="/comunidades" style={{ textDecoration: 'none' }}>
               <div style={{ background: '#fff', borderRadius: 8, border: '1px solid var(--border)', overflow: 'hidden', cursor: 'pointer', transition: 'transform .2s, box-shadow .2s' }}
@@ -365,7 +429,7 @@ function ComunidadesSection() {
               </div>
             </Link>
           ))}
-        </div>
+        </Carousel>
       </div>
     </section>
   )

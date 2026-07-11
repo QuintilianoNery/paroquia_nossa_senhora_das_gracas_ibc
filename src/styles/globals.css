@@ -296,3 +296,19 @@ body { overflow-wrap: break-word; }
 @media (max-width: 768px) {
   .stack-mobile { grid-template-columns: 1fr !important; gap: 2rem !important; }
 }
+
+/* ─── Carrossel auto-rotativo ─── */
+/* Cards em tamanho normal, lado a lado, deslizando automaticamente
+   para os próximos em loop contínuo. Sem barra de rolagem. */
+.auto-carousel { overflow: hidden; width: 100%; }
+.auto-carousel-track { display: flex; will-change: transform; }
+.auto-carousel-slide {
+  flex-grow: 0; flex-shrink: 0;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 4px 9px;
+  display: flex;
+}
+/* O link/card ocupa toda a largura e altura da célula. */
+.auto-carousel-slide > a,
+.auto-carousel-slide > * { width: 100%; height: 100%; }
