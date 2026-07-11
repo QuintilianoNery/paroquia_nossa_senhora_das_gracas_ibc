@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { mapsLink } from '@lib/maps'
+import MapEmbed from '@components/MapEmbed'
 
 export default function Contato() {
   const [sent,    setSent]    = useState(false)
@@ -49,24 +51,21 @@ export default function Contato() {
                 </div>
               ))}
 
-              {/* Map placeholder */}
-              <div style={{
-                background: 'var(--teal-xlight)', borderRadius: 8, height: 200,
-                display: 'flex', flexDirection: 'column', alignItems: 'center',
-                justifyContent: 'center', border: '1px solid var(--border)',
-                marginTop: 20, color: 'var(--text-muted)', fontSize: 14
-              }} role="img" aria-label="Localização no mapa">
-                <i className="ti ti-map" style={{ fontSize: 32, color: 'var(--teal)', opacity: .4, marginBottom: 8 }} aria-hidden="true"></i>
-                <span>Mapa integrado via Google Maps</span>
-                <a
-                  href="https://maps.google.com"
-                  target="_blank" rel="noopener noreferrer"
-                  className="btn btn-teal btn-sm"
-                  style={{ marginTop: 14 }}
-                >
-                  <i className="ti ti-external-link" aria-hidden="true"></i> Abrir no Maps
-                </a>
-              </div>
+              {/* Mapa da localização (ponto do endereço cadastrado) */}
+              <MapEmbed
+                info={{ address: INFO[0].value }}
+                title="Localização da paróquia no mapa"
+                height={220}
+                style={{ marginTop: 20 }}
+              />
+              <a
+                href={mapsLink({ address: INFO[0].value })}
+                target="_blank" rel="noopener noreferrer"
+                className="btn btn-teal btn-sm"
+                style={{ display: 'inline-flex', marginTop: 14 }}
+              >
+                <i className="ti ti-external-link" aria-hidden="true"></i> Abrir no Maps
+              </a>
             </div>
 
             {/* Form */}

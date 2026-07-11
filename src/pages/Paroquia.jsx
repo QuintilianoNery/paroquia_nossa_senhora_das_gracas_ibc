@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '@lib/supabase'
+import { mapsLink } from '@lib/maps'
+import MapEmbed from '@components/MapEmbed'
 
 const ROLE_LABELS = {
   parochus:         'Pároco',
@@ -78,7 +80,8 @@ Em 1978, iniciou-se a construção da Igreja Matriz, concluída em 1983, com sua
 Ao longo de mais de seis décadas, a paróquia expandiu sua atuação por diversas comunidades, formando uma rede de fé, caridade e evangelização que atende milhares de famílias. Hoje conta com seis comunidades vinculadas, diversas pastorais ativas e um quadro dedicado de voluntários.`
 
   const address  = profile?.address  || 'Rua Domingos Alcino Dadalto, 114 — Jardim Itapemirim, Cachoeiro de Itapemirim/ES · CEP: 29315-314'
-  const mapsUrl  = profile?.google_maps_url || 'https://maps.google.com'
+  const mapInfo  = { google_maps_url: profile?.google_maps_url, address }
+  const mapsUrl  = mapsLink(mapInfo)
 
   return (
     <>
@@ -120,6 +123,13 @@ Ao longo de mais de seis décadas, a paróquia expandiu sua atuação por divers
                   <i className="ti ti-map-pin" style={{ color: 'var(--gold)', marginRight: 6 }} aria-hidden="true"></i>Endereço
                 </h3>
                 <p style={{ fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: 14 }}>{address}</p>
+                <MapEmbed
+                  info={mapInfo}
+                  title="Localização da paróquia no mapa"
+                  height={200}
+                  borderColor="var(--gold-light)"
+                  style={{ marginBottom: 14 }}
+                />
                 <a
                   href={mapsUrl} target="_blank" rel="noopener noreferrer"
                   className="btn btn-teal btn-sm"

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { supabase } from '@lib/supabase'
+import { mapsLink } from '@lib/maps'
+import MapEmbed from '@components/MapEmbed'
 
 const PLACEHOLDER = {
   'sao-jose': {
@@ -84,7 +86,7 @@ export default function ComunidadeDetalhe() {
   if (loading) return <div style={{ minHeight: '40vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Carregando...</div>
   if (!item) return <Navigate to="/comunidades" replace />
 
-  const mapsUrl = item.google_maps_url || (item.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.address)}` : '')
+  const mapsUrl = mapsLink(item)
 
   return (
     <>
@@ -126,19 +128,13 @@ export default function ComunidadeDetalhe() {
                 )}
               </div>
 
-              {mapsUrl && (
-                <div className="card" style={{ overflow: 'hidden' }}>
-                  <iframe
-                    title={`Mapa de ${item.name}`}
-                    src={`https://www.google.com/maps?q=${encodeURIComponent(item.address || item.name)}&output=embed`}
-                    width="100%"
-                    height="320"
-                    style={{ border: 0, display: 'block' }}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-              )}
+              <MapEmbed
+                info={item}
+                title={`Mapa de ${item.name}`}
+                height={320}
+                borderColor="var(--border)"
+                radius={12}
+              />
             </aside>
           </div>
         </div>

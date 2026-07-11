@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useSupabaseQuery } from '@lib/hooks/useSupabaseQuery'
 import { toast } from '@lib/toast'
+import { mapsLink } from '@lib/maps'
 
 const COLORS = ['#3d7f91','#2a5f6e','#c19241','#96711e','#4a6170','#1a3e49']
 
@@ -75,8 +76,8 @@ export default function Comunidades() {
                     </p>
                   )}
 
-                  {c.google_maps_url && (
-                    <a href={c.google_maps_url} target="_blank" rel="noopener noreferrer"
+                  {mapsLink(c) && (
+                    <a href={mapsLink(c)} target="_blank" rel="noopener noreferrer"
                       className="btn btn-teal btn-sm" style={{ display: 'inline-flex', marginTop: 6 }}>
                       <i className="ti ti-map" aria-hidden="true"></i> Ver no Maps
                     </a>
